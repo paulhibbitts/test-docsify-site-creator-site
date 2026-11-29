@@ -1,96 +1,59 @@
-# My Open Guide
+# My Open Course
 
-A guide made with [Docsify Site Creator](https://docsify-site-creator.hibbittsdesign.org/) from the Docsify Open Publishing Starter Kit, whose own README follows below.
+A course site made with [Docsify Site Creator](https://docsify-site-creator.hibbittsdesign.org/) from the Docsify Open Course Starter Kit, whose own README follows below.
 
 ## Publish it
 
-**On GitHub:**
-
 1. In this repository's **Settings › Pages**, choose **Deploy from a branch**, then **main** and **/docs**, and **Save**.
-2. After a minute or two, your guide's web address appears at the top of **Settings › Pages**.
+2. After a minute or two, your course's web address appears at the top of **Settings › Pages**.
 3. Optional: in the repository's **About** settings (⚙), tick **Use your GitHub Pages website**, so the address shows on its main page.
-
-**On Codeberg:** there's nothing to set up – Codeberg Pages shows your guide at `https://YOUR-NAME.codeberg.page/YOUR-REPO/@main/docs/`, with your Codeberg user name and this repository's name.
 
 ## Edit it
 
-Each page is a Markdown file in the `docs` folder. `home.md` is the cover, and each section has a folder with `README.md` (its overview) and a file per page. The sidebar is `_sidebar.md`.
+Each page is a Markdown file in the `docs` folder, such as `home.md` and `module-01.md`. The sidebar is `_sidebar.md` and the navbar `_navbar.md`.
 
-To change a page, open its `.md` file in this repository, choose **Edit** (the pencil on GitHub), then **Commit changes** – the guide updates within a few minutes.
+To change a page, open its `.md` file in this repository, choose the pencil (**Edit**), then **Commit changes** – the course updates within a few minutes.
 
-To add a page later, add its Markdown file to its section's folder, then a line for it in `_sidebar.md`. A new section is a new folder with its own `README.md`, a card on the cover (`home.md`) and its lines in `_sidebar.md`.
+To add a week later, copy the last week's file (such as `module-06.md` to `module-07.md`), change its heading and dates, then add a line for it in `_sidebar.md` and `schedule.md`.
 
-The cover (`docs/images/cover.jpg`) is a placeholder to replace with your own, keeping the same name. For a portrait cover, such as a book cover, change `<div class="guide-cover">` in `home.md` to `<div class="guide-cover guide-cover-portrait">`, so it shows whole.
+To show a week's topic, add it to the heading in its file and to its line in `_sidebar.md`, such as `Week 1: Introduction (Nov 30 – Dec 6)`.
+
+The LMS links in `docs/_sidebar.md` still point to example.edu – replace them with your own course's, or remove them.
+
+Each week has a placeholder banner named after its file, such as `docs/images/module-01.jpg` for `module-01.md`. To use your own photo, replace it, keeping the name, and in the first line of that file change `Image Description` to a few words describing it.
 
 ---
 
-# Docsify Open Publishing Starter Kit
+# Docsify Open Course Starter Kit
 
 [![Docsify](https://img.shields.io/npm/v/docsify?label=docsify)](https://docsify.js.org/)
-[![MIT license](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/hibbitts-design/docsify-open-publishing-starter-kit/blob/main/LICENSE)
+[![MIT license](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/hibbitts-design/docsify-open-course-starter-kit/blob/main/LICENSE)
 
 <a href="https://discord.gg/zT8eS8ZG">
     <img src="https://img.shields.io/badge/chat-on%20discord-7289DA.svg" alt="Docsify Discord Chat" />
 </a>
 
-> This is a starter kit to quickly create Markdown-based open guides, as well as article, tutorial and documentation websites, with the site generator [Docsify](https://docsify.js.org)  (v5 Preview). Its example guide, Open Education Essentials, is the same guide as in [Grav Open Publishing Space](https://github.com/hibbitts-design/grav-skeleton-open-publishing-space). Global navigation elements can be hidden for seamlessly embedding pages into other platforms or shared as standalone pages. Includes an optional "Edit this Page" link.
+> This is a starter kit to quickly create a Markdown-based open course site with the site generator [Docsify](https://docsify.js.org) (v5 Preview). Global navigation elements can be hidden for seamlessly embedding pages (i.e., into an LMS). Includes an optional "Edit this Page" link.
 
-**Rather skip GitHub Pages?** The same kind of site works with [Docsify-This](https://docsify-this.net), straight from your Markdown files in any public repo – start from its [Guide Site template](https://github.com/hibbitts-design/docsify-this-guide-site). Choose this kit when you want your own web address and full control of styling; a site started with Docsify-This moves to it as it is.
+**Rather skip GitHub Pages?** The same kind of site works with [Docsify-This](https://docsify-this.net), straight from your Markdown files in any public repo – start from its [Course Site template](https://github.com/hibbitts-design/docsify-this-multiple-page-course-site). Choose this kit when you want your own web address and full control of styling; a site started with Docsify-This moves to it as it is.
 
-**Want your own sections first?** The [Docsify Site Creator](https://docsify-site-creator.hibbittsdesign.org/) lays out a new guide or textbook with your own title, sections and pages, shows it live as you go, and downloads it as this kit, with your pages in its `docs/` folder.
+**Want your own weeks and dates first?** The [Docsify Site Creator](https://docsify-site-creator.hibbittsdesign.org/) lays out a new course with your own weeks, dates and LMS links, shows it live as you go, and downloads it as this kit, with your pages in its `docs/` folder.
 
 Docsify sites draw their pages in the browser, with page addresses after a `#`, so search engines like Google, Bing, or DuckDuckGo index little more than the home page.
 
-📸 Docsify Open Publishing Screenshots
+📸 Docsify Open Course Screenshots
 ---
-![ Docsify Open Publishing Starter Kit](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/smartmockups_lzlzt08w.png)
-_Figure 1. The original version of the Docsify Open Publishing Starter Kit, before its example guide. Explore a demo at [hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit/](https://hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit/#/)_
-
-📚 The Example Guide
----
-- `docs/home.md` – the guide's home page: its cover, Start Reading button and a card for each section
-- `docs/what-is-open-education/`, `docs/tools-for-open-course-design/` and the other section folders – each with its `README.md` (the section's first page) and its other pages
-- `docs/_sidebar.md` – the reading order, with collapsible section groups (Previous/Next and the ← → keys follow it)
-
-To make it your own:
-
-1. Edit `docs/home.md` with your guide's cover and its section cards, and change or remove its Use this Template button and Project Info links
-2. Replace the section folders with your own, and list their pages in `docs/_sidebar.md` (links start from the `docs` folder)
-3. Set your site's name – see **Setting the Name of your Docsify Site** below
-
-To add a section:
-
-1. Add a folder for it in `docs`, with a `README.md` and its other pages
-2. List them in `docs/_sidebar.md`, under the section's name
-3. Add a card for it to `docs/home.md` – copy one of the cards and change its title, link and text
-
-To show a picture on each section card, as in the [guide with image cards](https://github.com/hibbitts-design/demo-docsify-open-publishing-starter-kit-guide):
-
-1. In `docs/home.md`, change `card-list-rows` to `card-list-sections`
-2. Add a picture line at the top of each card, such as `![](what-is-open-education/kevin-grieve-B8ciJlFvaBQ-unsplash.jpg ":no-zoom")` – each example section folder already has a picture to try
-
-A few tips:
-
-- Pictures go in the same folder as the page that shows them, and an italic line right below a picture works as its caption
-- Learning Objectives and other boxes are callouts, such as `> [!TIP]` – there's also `[!NOTE]`, `[!IMPORTANT]`, `[!WARNING]` and `[!CAUTION]`
-- The home page hides the sidebar with the `<style>` line at its end – copy that line to any other page that isn't part of the reading order
-- Returning readers see a **Continue reading** link on the home page, right above the section cards, to the last page they read – remove the Keep My Place line in `docs/index.html` to turn it off
-- On phones, Previous/Next stay in a bar at the bottom of the screen – remove `class="sticky-pagination"` from the `<html>` tag in `docs/index.html` to turn it off
-
-> [!NOTE]
-> For a site with more than one guide, see the [multiple guides example](https://github.com/hibbitts-design/demo-docsify-open-publishing-starter-kit-multiple-guides), with a Guides page and a Sample Guide.
+![ Docsify Open Course Starter Kit](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/smartmockups_lzlzwwuj.png)
+_Figure 1. Docsify Open Course Starter Kit. Explore a demo at [hibbitts-design.github.io/demo-docsify-open-course-starter-kit/](https://hibbitts-design.github.io/demo-docsify-open-course-starter-kit/#/)_
 
 🗂 Variations
 ---
 Each variation is built on this kit and is a template of its own – open its demo to see it, or start your own site from its template, as in the Quickstart below:
 
-- **Dark** – a dark theme · [Demo](https://hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit-dark/) · [Template](https://github.com/hibbitts-design/demo-docsify-open-publishing-starter-kit-dark)
-- **Dark Mode Auto** – light or dark, following the reader's system setting · [Demo](https://hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit-dark-mode-auto/) · [Template](https://github.com/hibbitts-design/demo-docsify-open-publishing-starter-kit-dark-mode-auto)
-- **Coverpage** – a full-screen cover before the guide · [Demo](https://hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit-coverpage/) · [Template](https://github.com/hibbitts-design/demo-docsify-open-publishing-starter-kit-coverpage)
-- **Guide with image cards** – a picture on each section card · [Demo](https://hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit-guide/) · [Template](https://github.com/hibbitts-design/demo-docsify-open-publishing-starter-kit-guide)
-- **Multiple guides** – a Guides page with a card for each guide · [Demo](https://hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit-multiple-guides/) · [Template](https://github.com/hibbitts-design/demo-docsify-open-publishing-starter-kit-multiple-guides)
-- **Blog** – a blog, with a card for each post · [Demo](https://hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit-blog/) · [Template](https://github.com/hibbitts-design/demo-docsify-open-publishing-starter-kit-blog)
-- **Multilanguage** – the site in English and French · [Demo](https://hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit-multilanguage/) · [Template](https://github.com/hibbitts-design/demo-docsify-open-publishing-starter-kit-multilanguage)
+- **Dark** – a dark theme · [Demo](https://hibbitts-design.github.io/demo-docsify-open-course-starter-kit-dark/) · [Template](https://github.com/hibbitts-design/demo-docsify-open-course-starter-kit-dark)
+- **Dark Mode Auto** – light or dark, following the reader's system setting · [Demo](https://hibbitts-design.github.io/demo-docsify-open-course-starter-kit-dark-mode-auto/) · [Template](https://github.com/hibbitts-design/demo-docsify-open-course-starter-kit-dark-mode-auto)
+- **SFU styling** – an institution's look, with its font and colours, to match its LMS · [Demo](https://hibbitts-design.github.io/demo-docsify-open-course-starter-kit-sfu/) · [Template](https://github.com/hibbitts-design/demo-docsify-open-course-starter-kit-sfu)
+- **SFU styling, dark** – the same look in a dark theme · [Demo](https://hibbitts-design.github.io/demo-docsify-open-course-starter-kit-sfu-styling-dark/) · [Template](https://github.com/hibbitts-design/demo-docsify-open-course-starter-kit-sfu-styling-dark)
 
 🚀 GitHub Pages Quickstart
 ---
@@ -103,16 +66,16 @@ Each variation is built on this kit and is a template of its own – open its de
 1.  Sign in to [GitHub](https://github.com) if you have not already done so
 
 2. Tap **Use this template** on the source repository (upper-right green button) and then choose **Create a new repository**
-![ Docsify Open Publishing Starter Kit - Install Page 1](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-op-install-1.png)
+![ Docsify Open Course Starter Kit - Install Page 1](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-oc-install-1.png)
 
 3. Choose the name for your new repository to contain the copied site files and then tap **Create repository from template**
-![ Docsify Open Publishing Starter Kit - Install Page 2](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-op-install-2.png)
+![ Docsify Open Course Starter Kit - Install Page 2](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-oc-install-2.png)
 
 4. Go to **Settings** of your newly created repository, tap the **Pages** tab (on the left-hand side), choose **main branch**, then **docs folder** and finally tap the **Save** button (see more details in the [Docsify documentation](https://docsify.js.org/#/deploy?id=github-pages))
-![ Docsify Open Publishing Starter Kit - Install Page 3](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-op-install-3.png)
+![ Docsify Open Course Starter Kit - Install Page 3](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-oc-install-3.png)
 
 5. And you're done! (view your new site using the provided URL on the **Pages** tab - it can take up to 10 minutes for your site to be initially available)
-![ Docsify Open Publishing Starter Kit - Install Page 4](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-op-install-4.png)
+![ Docsify Open Course Starter Kit - Install Page 4](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-oc-install-4.png)
 
 Do you use GitLab? You can also use Docsify with [GitLab Pages](https://docsify.js.org/#/deploy?id=gitlab-pages)!
 
@@ -130,23 +93,23 @@ Do you use GitLab? You can also use Docsify with [GitLab Pages](https://docsify.
 
 [Learn more about creating pages in Docsify.](https://docsify.js.org/#/more-pages)
 
-🔗 Activating the “Edit this Page” on Your Docsify Site
+🔗 Activating the “Edit this Page” Link on Your Docsify Site
 ---   
 
 1. At the top-level of your GitHub Repository copy the URL
-![ Docsify Open Publishing Starter Kit - “Edit this Page” Link 1](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-op-gitlink-1.png)
+![ Docsify Open Course Starter Kit - “Edit this Page” Link 1](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-oc-gitlink-1.png)
 
 2. Tap on the **docs** folder
-![ Docsify Open Publishing Starter Kit - “Edit this Page” Link 2](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-op-gitlink-2.png)
+![ Docsify Open Course Starter Kit - “Edit this Page” Link 2](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-oc-gitlink-2.png)
 
 2. Tap on the **index.html** file
-![ Docsify Open Publishing Starter Kit - “Edit this Page” Link 3](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-op-gitlink-3.png)
+![ Docsify Open Course Starter Kit - “Edit this Page” Link 3](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-oc-gitlink-3.png)
 
 3. Tap the **Pencil Icon** (top left-hand toolbar area) to start the editor
-![ Docsify Open Publishing Starter Kit - “Edit this Page” Link 4](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-op-gitlink-4.png)
+![ Docsify Open Course Starter Kit - “Edit this Page” Link 4](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-oc-gitlink-4.png)
 
 4. Find the line `var gitLinkRepoURL = '';` and enter the URL of your own GitHub Repository between the two quotes (replace `github.com` with `github.dev` to use the GitHub.dev web-based editor currently in Beta) and then scroll down to the bottom of the page and tap the **Commit changes** button to save your changes
-![ Docsify Open Publishing Starter Kit - “Edit this Page” Link 5](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-op-gitlink-5.png)
+![ Docsify Open Course Starter Kit - “Edit this Page” Link 5](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-oc-gitlink-5.png)
 
 To remove the “Edit this Page” link on your Docsify site, restore the value of `gitLinkRepoURL` to `''`.
 
@@ -163,11 +126,11 @@ To remove the “Edit this Page” link on your Docsify site, restore the value 
 
 You can also clone (i.e download) a copy of your repository to your computer and [run Docsify locally](https://docsify.js.org/#/quickstart) to preview your site. See the below video for details.
 
-🧩 Using your Docsify Page Content with Other Systems
+🧩 Embedding your Docsify Page Content into Other Systems
 ---  
 
-![ Docsify Open Publishing Page Ready for Embedding](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-op-ready-for-embedding.png)
-_Figure 2. Docsify Open Publishing page ready for embedding or linking as standalone content_
+![ Docsify Open Course Page Embedded into the Canvas LMS](https://raw.githubusercontent.com/paulhibbitts/github-repo-images/master/docsify-oc-canvas.png)
+_Figure 2. Docsify Open Course Page Embedded into the Canvas LMS. Explore an example Canvas LMS course using Docsify Open Course pages for content at [https://canvas.sfu.ca/courses/44038/](https://canvas.sfu.ca/courses/44038)_
 
 The optional `embedded` (all lowercase) URL parameter hides a site’s sidebar for seamlessly embedding Docsify page content within another platform such as Canvas LMS, Moodle, Microsoft Teams or being displayed in an existing or new Browser tab. The parameter `standalone` is supported as an alias for `embedded`.
 
@@ -176,52 +139,50 @@ To only display Docsify page content, add the following to a Docsify page URL:
 `?embedded=true`
 
 Example standard Docsify page:  
-https://hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit/#/  
+https://hibbitts-design.github.io/demo-docsify-open-course-starter-kit/#/resources  
 
 Example Docsify page displaying only page content (i.e., no sidebar is shown):  
-https://hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit/#/?embedding=true  
+https://hibbitts-design.github.io/demo-docsify-open-course-starter-kit/#/resources?embedded=true  
 
 To optionally show a page Table of Contents (based on included Headers), use the following:
 
 `?embedded=true&toc=true`
 
 Example Docsify page displaying only page content:  
-https://hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit/#/what-is-open-education/a-spectrum-of-openness?embedding=true  
+https://hibbitts-design.github.io/demo-docsify-open-course-starter-kit/#/resources?embedded=true  
 
 Example Docsify page displaying only page content with a page Table of Contents included:  
-https://hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit/#/what-is-open-education/a-spectrum-of-openness?embedding=true&toc=true  
+https://hibbitts-design.github.io/demo-docsify-open-course-starter-kit/#/resources?embedded=true&toc=true  
 
 To optionally override the hiding of the navbar when displaying only page content, use the following:
 
 `?embedded=true&navbar=true`
 
 Example Docsify page displaying only page content:  
-https://hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit/#/what-is-open-education/a-spectrum-of-openness?embedded=true  
+https://hibbitts-design.github.io/demo-docsify-open-course-starter-kit/#/resources?embedded=true  
 
 Example Docsify page displaying only page content with the navbar still displayed:  
-https://hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit/#/what-is-open-education/a-spectrum-of-openness?embedded=true&navbar=true  
+https://hibbitts-design.github.io/demo-docsify-open-course-starter-kit/#/resources?embedded=true&navbar=true  
 
 To optionally hide the 'Edit this Page' link, use the following:
 
 `?embedded=true&hidegitlink=true`
 
 Example Docsify page displaying only page content:  
-https://hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit/#/what-is-open-education/a-spectrum-of-openness?embedding=true  
+https://hibbitts-design.github.io/demo-docsify-open-course-starter-kit/#/resources?embedded=true  
 
 Example Docsify page displaying only page content with the 'Edit this Page' link hidden:  
-https://hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit/#/what-is-open-education/a-spectrum-of-openness?embedding=true&hidegitlink=true  
+https://hibbitts-design.github.io/demo-docsify-open-course-starter-kit/#/resources?embedded=true&hidegitlink=true  
 
 To optionally show the footer ('_footer.md' file), use the following:
 
 `?embedded=true&footer=true`
 
 Example Docsify page without footer:  
-https://hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit/#/?embedded=true  
+https://hibbitts-design.github.io/demo-docsify-open-course-starter-kit/#/resources?embedded=true  
 
 Example Docsify page with footer shown:  
-https://hibbitts-design.github.io/demo-docsify-open-publishing-starter-kit/#/?embedded=true&footer=true  
-
-The footer is read from the page's own folder, so in a site with folders, such as the example guide's sections, each folder needs its own copy of `_footer.md` for the footer to show on its pages.
+https://hibbitts-design.github.io/demo-docsify-open-course-starter-kit/#/resources?embedded=true&footer=true  
 
 🖼 Presenting your Docsify Page Content as Standalone Webpages
 ---  
@@ -244,9 +205,36 @@ Please note a page must have a series of Headings (#, ##, ###) for the Table of 
 ---  
 
 1. Open the `index.html` file for editing.
-2. Locate the line `<title>Open Education Essentials</title>` and change the text between the title tags to be displayed as the site name on the Browser tab
-3. Locate the line `name: 'Open Education Essentials',` and change the text between the quotes to be displayed as the site name at the top of the Docsify Sidebar
+2. Locate the line `<title>Docsify Open Course Starter Kit</title>` and change the text between the title tags to be displayed as the site name on the Browser tab
+3. Locate the line `name: 'Docsify Open Course Starter Kit',` and change the text between the quotes to be displayed as the site name at the top of the Docsify Sidebar
 4. Save the `index.html` file and reload site.
+
+🎨 Sidebar Icons
+---
+
+Sidebar icons are loaded from [Iconify](https://iconify.design/), so their color can be changed by editing the `color` value in each icon URL within `_sidebar.md` (e.g. `color=%23808080`, where `%23` is the `#` character).
+
+Local copies of the default icons are also included in the `docs/assets/icons` folder as a backup, such as when Iconify is unavailable or the site needs to work offline. To use them, replace an icon URL with its local path, e.g. `assets/icons/calendar.svg`.
+
+⚠️ Troubleshooting
+---
+_Site not displaying on GitHub Pages_  
+The most likely cause of not seeing your Docsify site on GitHub Pages is that the 'docs' folder is not selected as the source folder. Go to **Settings** of your repository, tap the **Pages** tab (on the left-hand side), choose **main branch**, then **docs folder** and finally tap the **Save** button.  
+
+🛠 Using an LMS to Host a Docsify Open Course Site
+---
+
+As Docsify Open Course Starter Kit does not require a web server, it can actually be hosted on many LMSs that support file libraries such as Canvas and Moodle.
+
+For example, here is a [Docsify Open Course Site hosted within a Canvas course](https://canvas.sfu.ca/courses/44038/files/15884796/download). Single Docsify Open Course site pages can also be embedded while hosted on the same system.
+
+**Hosting a Docsify Open Course Site on your LMS**
+1. Tap **Download** on your repository page
+2. Upload to your LMS file storage area, and unzip the upload file
+3. Based on your LMS, determine the external URL required to load the `index.html` file within the Docsify `Docs` folder. In Canvas, an example URL would look similar to `https://canvas.sfu.ca/courses/44038/files/15884796/download`.
+
+| :warning: | Once hosted within your LMS, changes made to the source GitHub repository are no longer automatically reflected on your hosted Docsify site. Any GitHub repository updates must be manually uploaded to the LMS file library area. |
+|---|:--|
 
 📚 Docsify and Markdown Resources
 ---
@@ -284,6 +272,12 @@ function test() {
 - ![image2](path/to/image2.jpg)
 - ![image3](path/to/image3.jpg)
 ```
+
+**Continue Where You Left Off Link**  
+Returning students see a **Continue where you left off** link on a course's home page, to the last Sidebar page they read (kept only in their own browser). It goes right above the This Week box (`announcement`) – without one, below the page's heading. To turn it off, remove the Keep My Place line in `docs/index.html`.
+
+**Previous/Next Bar on Phones**  
+To keep Previous/Next in a bar at the bottom of the screen on phones, as in a guide, add `class="sticky-pagination"` to the `<html>` tag in `docs/index.html`.
 
 🧰 Useful Markdown CSS Classes
 ---
@@ -530,7 +524,7 @@ When the Docsify v5 theme is enabled, to style Blockquotes similarly to the defa
 `embedly-card` (for linked article previews, embedded slides/videos, etc.)  
 
 ```markdown
-<a class="embedly-card" data-card-controls="0" data-card-align="left" href="https://blog.prototypr.io/defining-usability-e7bf42e8abd0">Defining usability</a>
+<a class="embedly-card" data-card-theme="light" data-card-controls="0" data-card-align="left" href="https://blog.prototypr.io/defining-usability-e7bf42e8abd0">Defining usability</a>
 ```
 
 `header-image-fade` (suggested width of 1200px to 2000px)  
@@ -699,7 +693,7 @@ Automatically added to all iFrames with the source domains 'youtube.com' or 'doc
 🎨 Visual Customization
 ---
 
-A Docsify Open Publishing Starter Kit site can be visually customized using CSS within the `custom.css` file located in the folder `docs/assets/css`. Using this file new Markdown CSS classes can be defined.
+A Docsify Open Course Starter Kit site can be visually customized using CSS within the `custom.css` file located in the folder `docs/assets/css`. Using this file new Markdown CSS classes can be defined.
 
 CSS:  
 ```css
