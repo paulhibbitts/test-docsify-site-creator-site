@@ -266,11 +266,12 @@
   text-decoration: none !important;
 }
 
+/* the default background is 75% of the text colour, so the badge's text has WCAG AA contrast in light and dark modes */
 .markdown-section .badge {
   color: var(--badge-text-color, var(--color-mono-min));
   background-color: var(
     --badge-bg-color,
-    color-mix(in srgb, var(--color-mono-max) 60%, transparent)
+    color-mix(in srgb, var(--color-mono-max) 75%, transparent)
   );
   display: inline-block;
   padding: 0.25em 0.4em 0.25em 0.4em;
@@ -403,6 +404,22 @@ body:has(.app-nav:empty) .markdown-section {
    (opacity, not visibility: Docsify checks whether the sidebar is visible when it starts, and would start it closed) */
 body:has(.markdown-section:empty) :is(aside.sidebar, button.sidebar-toggle) {
     opacity: 0;
+}
+
+/* A bold first line in a sidebar (for example **Guide Name** or **Course Name** at the top of a _sidebar.md)
+   is a little larger, so it reads as a label for the list and stands apart from the bold current page.
+   Linked to the guide's home ([**Guide Name**](guide/README.md)), it looks the same, underlined only on hover or
+   keyboard focus */
+.sidebar-nav > p:first-child > strong:only-child,
+.sidebar-nav > p:first-child > a:only-child > strong:only-child {
+  font-size: 1.1em;
+}
+.sidebar-nav > p:first-child > a:only-child {
+  color: inherit;
+  text-decoration: none;
+}
+.sidebar-nav > p:first-child > a:only-child:is(:hover, :focus-visible) {
+  text-decoration: underline;
 }
 
 .markdown-section .banner-image {
@@ -765,15 +782,15 @@ body:has(.markdown-section:empty) :is(aside.sidebar, button.sidebar-toggle) {
 }
 
 /* CSS generated/assisted by Anthropic Claude AI */
-.markdown-section :is(.card-list, .card-list-guides, .card-list-courses, .card-list-sections) {
+.markdown-section :is(.card-list, .card-list-guides, .card-list-courses, .card-list-sections, .card-list-rows) {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 2rem;
   margin-top: 1rem;
 }
 
-.markdown-section .card:not(:is(.card-list, .card-list-guides, .card-list-courses, .card-list-sections) .card),
-.markdown-section .card-rounded:not(:is(.card-list, .card-list-guides, .card-list-courses, .card-list-sections) .card-rounded) {
+.markdown-section .card:not(:is(.card-list, .card-list-guides, .card-list-courses, .card-list-sections, .card-list-rows) .card),
+.markdown-section .card-rounded:not(:is(.card-list, .card-list-guides, .card-list-courses, .card-list-sections, .card-list-rows) .card-rounded) {
   margin-top: 2rem;
 }
 
@@ -832,7 +849,7 @@ body:has(.markdown-section:empty) :is(aside.sidebar, button.sidebar-toggle) {
 
 /* Mobile */
 @media screen and (max-width: 768px) {
-  .markdown-section :is(.card-list, .card-list-guides, .card-list-courses, .card-list-sections) {
+  .markdown-section :is(.card-list, .card-list-guides, .card-list-courses, .card-list-sections, .card-list-rows) {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
@@ -866,6 +883,26 @@ body:has(.markdown-section:empty) :is(aside.sidebar, button.sidebar-toggle) {
   padding-top: .75rem;
 }
 
+/* A card whose title is a link can be clicked anywhere – on its image, title or text – yet is still one link for
+   keyboard and screen reader users (the title's link is stretched over the whole card). Its image can then be a
+   plain image, as in ![](image.jpg ":no-zoom"), rather than a second link to the same page. Any other link in the
+   card, such as a link button, sits above it and still works. (a.anchor is Docsify's own heading link) */
+.markdown-section :is(.card, .card-rounded):has(> h2 > a:not(.anchor)) {
+  position: relative;
+}
+
+.markdown-section :is(.card, .card-rounded) > h2 > a:not(.anchor)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.markdown-section :is(.card, .card-rounded):has(> h2 > a:not(.anchor)) a:not(h2 > a) {
+  position: relative;
+  z-index: 2;
+}
+
 /* Guide and course card lists – used on their own, as in <div class="card-list-guides">, like any card-list
    card-list-guides: a Guides page's list of guides; card-list-courses: a Courses page's list of courses (the same
    layout for now, with its own name so guides and courses can be styled apart later); card-list-sections: a guide
@@ -895,6 +932,20 @@ body:has(.markdown-section:empty) :is(aside.sidebar, button.sidebar-toggle) {
 .markdown-section .card-lines-2 :is(.card, .card-rounded) > p:not(:has(img)):not(:has(:is(a.navpill, a.button))) {
   -webkit-line-clamp: 2;
   line-clamp: 2;
+}
+
+/* Portrait card images – card-images-portrait, added to a card list: each card's top image (such as a book cover) is
+   shown whole at its own shape, centred on a light band, instead of cropped to fill the card. It keeps the list's
+   image height, so the cards in a row still line up */
+.markdown-section .card-images-portrait :is(.card, .card-rounded) > p:has(img):first-child {
+  background-color: var(--color-mono-1);
+  text-align: center;
+}
+
+.markdown-section .card-images-portrait :is(.card, .card-rounded) > p:has(img):first-child img {
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 /* Cards in a list line up across each row: the image, title, text and button of every card start level, however long
@@ -935,6 +986,39 @@ body:has(.markdown-section:empty) :is(aside.sidebar, button.sidebar-toggle) {
   .markdown-section :is(.card-list, .card-list-guides, .card-list-courses, .card-list-sections) > :is(.card, .card-rounded):has(> :nth-child(8):last-child) {
     grid-row: span 8;
   }
+
+  /* Cards with fewer parts (such as one without a subtitle) take as many rows as the list's longest card, so the
+     boxes in a row are the same height. Their last part (such as the authors or a button) goes in the bottom row,
+     level with the other cards' last parts. Phones skip this, as their cards are stacked one per row. */
+  @media screen and (min-width: 769px) {
+    .markdown-section :is(.card-list, .card-list-guides, .card-list-courses, .card-list-sections):has(> :is(.card, .card-rounded) > :nth-child(3):last-child) > :is(.card, .card-rounded):not(:has(> :nth-child(9))) {
+      grid-row: span 3;
+    }
+
+    .markdown-section :is(.card-list, .card-list-guides, .card-list-courses, .card-list-sections):has(> :is(.card, .card-rounded) > :nth-child(4):last-child) > :is(.card, .card-rounded):not(:has(> :nth-child(9))) {
+      grid-row: span 4;
+    }
+
+    .markdown-section :is(.card-list, .card-list-guides, .card-list-courses, .card-list-sections):has(> :is(.card, .card-rounded) > :nth-child(5):last-child) > :is(.card, .card-rounded):not(:has(> :nth-child(9))) {
+      grid-row: span 5;
+    }
+
+    .markdown-section :is(.card-list, .card-list-guides, .card-list-courses, .card-list-sections):has(> :is(.card, .card-rounded) > :nth-child(6):last-child) > :is(.card, .card-rounded):not(:has(> :nth-child(9))) {
+      grid-row: span 6;
+    }
+
+    .markdown-section :is(.card-list, .card-list-guides, .card-list-courses, .card-list-sections):has(> :is(.card, .card-rounded) > :nth-child(7):last-child) > :is(.card, .card-rounded):not(:has(> :nth-child(9))) {
+      grid-row: span 7;
+    }
+
+    .markdown-section :is(.card-list, .card-list-guides, .card-list-courses, .card-list-sections):has(> :is(.card, .card-rounded) > :nth-child(8):last-child) > :is(.card, .card-rounded):not(:has(> :nth-child(9))) {
+      grid-row: span 8;
+    }
+
+    .markdown-section :is(.card-list, .card-list-guides, .card-list-courses, .card-list-sections) > :is(.card, .card-rounded):not(:has(> :nth-child(9))) > :last-child {
+      grid-row-end: -1;
+    }
+  }
 }
 
 @media screen and (max-width: 1024px) {
@@ -951,6 +1035,28 @@ body:has(.markdown-section:empty) :is(aside.sidebar, button.sidebar-toggle) {
   .markdown-section :is(.card-list-guides, .card-list-courses, .card-list-sections) :is(.card, .card-rounded) img {
     height: 200px;
   }
+}
+
+/* Card list in rows – card-list-rows: one card per row, across the page, for cards without images (such as a guide's
+   sections listed one under the other). The same cards as the other card lists, one column on every screen. */
+.markdown-section .card-list-rows {
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+/* (a little less space above and below each card's content, as these cards are short) */
+.markdown-section .card-list-rows > :is(.card, .card-rounded) {
+  padding-top: .75rem;
+  padding-bottom: .75rem;
+}
+
+.markdown-section .card-list-rows > :is(.card, .card-rounded) > :last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.markdown-section .card-list-rows > :is(.card, .card-rounded) > h2 + p {
+  margin-top: .25rem;
 }
 
 /* Guide cover – a small cover image with the guide's details beside it, at the top of a guide home, as in
@@ -977,6 +1083,10 @@ body:has(.markdown-section:empty) :is(aside.sidebar, button.sidebar-toggle) {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 0.5rem;
+  /* a faint edge and soft shadow, as Open Publishing Space gives a cover, so a light cover stands out from the page */
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-mono-max) 10%, transparent),
+    0 4px 8px color-mix(in srgb, var(--color-mono-max) 6%, transparent);
 }
 
 .markdown-section .guide-cover h1 {
@@ -987,15 +1097,15 @@ body:has(.markdown-section:empty) :is(aside.sidebar, button.sidebar-toggle) {
   margin: 0 0 0.4rem;
 }
 
-/* the subtitle, just below the title */
+/* the subtitle, just below the title (70% of the text colour, for WCAG AA contrast) */
 .markdown-section .guide-cover h1 + p {
   font-size: 1.2em;
-  color: color-mix(in srgb, var(--color-mono-max) 65%, transparent);
+  color: color-mix(in srgb, var(--color-mono-max) 70%, transparent);
 }
 
 .markdown-section .guide-cover small {
   font-size: 0.9em;
-  color: color-mix(in srgb, var(--color-mono-max) 65%, transparent);
+  color: color-mix(in srgb, var(--color-mono-max) 70%, transparent);
 }
 
 /* the Start Reading button, a little apart from the details */
@@ -1012,6 +1122,21 @@ body:has(.markdown-section:empty) :is(aside.sidebar, button.sidebar-toggle) {
     flex-basis: auto;
     width: 100%;
   }
+}
+
+/* A portrait cover (such as a book cover), with guide-cover-portrait next to guide-cover: shown whole, at its own
+   shape and a narrower width, also on phones, as in Open Publishing Space. An unusually tall image is kept to 18rem
+   high, and narrows to keep its shape. */
+.markdown-section .guide-cover.guide-cover-portrait > p:first-child {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.markdown-section .guide-cover.guide-cover-portrait > p:first-child img {
+  width: auto;
+  max-width: 11rem;
+  max-height: 18rem;
+  aspect-ratio: auto;
 }
 
 /* Site title – the site's name at the top left of the navbar, as in a site header, on pages that hide the sidebar
@@ -1087,8 +1212,11 @@ body:has(.markdown-section > style) .app-nav li:has(> a.site-title) {
     flex-basis: 100%;
   }
 
+  /* a long name wraps onto a second line instead of running off the page (Docsify keeps navbar links on one line) */
   .app-nav a.site-title {
     font-size: 1.25em;
+    white-space: normal;
+    line-height: 1.3;
   }
 }
 
@@ -1159,5 +1287,71 @@ body:has(.markdown-section > style) .app-nav li:has(> a.site-title) {
   /* Prevent bad page breaks */
   h1, h2, h3, h4, h5, h6 {
     page-break-after: avoid;
+  }
+}
+
+/* Keep My Place (docsify-keep-my-place.js): the "Continue reading" bar on a course or guide home page,
+   linking to the page the reader last opened there, with a button that forgets it */
+.markdown-section .keep-my-place {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+  padding: 0.45rem 0.5rem 0.45rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--color-mono-max) 15%, transparent);
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--theme-color) 5%, transparent);
+}
+.markdown-section .keep-my-place a {
+  flex: 1;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.markdown-section .keep-my-place-label {
+  color: var(--color-text);
+}
+.markdown-section .keep-my-place-title {
+  font-weight: 600;
+}
+.markdown-section .keep-my-place-close {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.markdown-section .keep-my-place-close:hover {
+  background: color-mix(in srgb, var(--color-mono-max) 10%, transparent);
+}
+/* a clear outline in the theme colour when reached with the keyboard */
+.markdown-section .keep-my-place-close:focus-visible {
+  outline: 2px solid var(--theme-color);
+  outline-offset: 2px;
+}
+
+/* Glossary terms, as in Grav: a link to a Glossary page, or to a glossary entry (?id=glossary-…) on any page, such as a
+   book's Glossary section, with the definition as its title. Text colour, dotted underline (solid on hover) */
+.markdown-section a[title]:is([href$="/glossary"], [href*="/glossary?id="], [href*="?id=glossary-"]) {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
+
+.markdown-section a[title]:is([href$="/glossary"], [href*="/glossary?id="], [href*="?id=glossary-"]):hover {
+  text-decoration-style: solid;
+}
+
+@media print {
+  .markdown-section a[title]:is([href$="/glossary"], [href*="/glossary?id="], [href*="?id=glossary-"]) {
+    text-decoration: none;
   }
 }
