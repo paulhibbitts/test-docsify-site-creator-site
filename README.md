@@ -1,3 +1,22 @@
+# My Open Guide
+
+A guide made with [Docsify Site Creator](https://docsify-site-creator.hibbittsdesign.org/) from the Docsify Open Publishing Starter Kit, whose own README follows below.
+
+## Publish it
+
+1. In this repository's **Settings › Pages**, choose **Deploy from a branch**, then **main** and **/docs**, and **Save**.
+2. After a minute or two, your guide's web address appears at the top of **Settings › Pages**.
+
+## Edit it
+
+Each page is a Markdown file in the `docs` folder. `home.md` is the cover, and each section has a folder with `README.md` (its overview) and a file per page. The sidebar is `_sidebar.md`.
+
+To add a page later, add its Markdown file to its section's folder, then a line for it in `_sidebar.md`. A new section is a new folder with its own `README.md`, a card on the cover (`home.md`) and its lines in `_sidebar.md`.
+
+The cover photo (`docs/images/planner-cover.jpg`) is a sample to replace with your own – Photo by Ionela Mat on Unsplash – https://unsplash.com/photos/0K5c8b8oSLs
+
+---
+
 # Docsify Open Publishing Starter Kit
 
 [![Docsify](https://img.shields.io/npm/v/docsify?label=docsify)](https://docsify.js.org/)
