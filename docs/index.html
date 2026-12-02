@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="sticky-pagination">
 
 <head>
   <meta charset="UTF-8">
-  <title>My Open Course</title>
+  <title>My Open Guide</title>
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-  <meta name="description" content="My Open Course">
+  <meta name="description" content="My Open Guide">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="assets/favicon/favicon.png">
 
@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@5/dist/themes/core.min.css" />
 
   <!-- Core Dark (add-on) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@5/dist/themes/addons/core-dark.min.css" media="(prefers-color-scheme: dark)"/>
+  <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@5/dist/themes/addons/core-dark.min.css" media="(prefers-color-scheme: dark)" /> -->
 
   <link rel="stylesheet" href="assets/css/theme.css" id="theme-css">
   <link rel="stylesheet" href="assets/css/print.css" media="print">
@@ -47,13 +47,13 @@
 <body class="sidebar-chevron-right sidebar-toggle-kebab">
   <div id="app"></div>
   <script>
-    // Enter the URL of your own GitHub Repository in between the two quotes below
-    var gitLinkRepoURL = '';
+    // Enter the URL of your own GitHub or Codeberg repository in between the two quotes below
+    var gitLinkRepoURL = "https://github.com/paulhibbitts/test-docsify-site-creator-site";
 
     // Choose where the Edit this Page link appears, either 'top' or 'bottom'
     var editThisPageLinkPosition = 'bottom';
 
-    // Customize the text for your Edit this Page on GitHub link between the two quotes below
+    // Customize the text for your Edit this Page link between the two quotes below
     // Put the link text in [ ] and use \n to start a new line, such as ---\n for a horizontal rule or <br />\n for extra space
     var editThisPageLinkText = 'Edit this Page';
 
@@ -67,7 +67,7 @@
     var navbar = false;
 
     // Set footer to true to permanently show the Footer ('_footer.md)
-    var footer = true;
+    var footer = false;
 
     // Set corethemestyles to true to apply the Docsify v5 core theme defaults
     var corethemestyles = false;
@@ -161,7 +161,7 @@
     window.$docsify = {
       // GENERAL SETTINGS
       // -----------------------------------------------------------------
-      name: "My Open Course",
+      name: "My Open Guide",
       homepage: 'home.md',
       loadSidebar: !(getURLParameterByName(['standalone', 'embedded']) || standalone || false),
       loadNavbar: !(getURLParameterByName(['standalone', 'embedded']) && !(getURLParameterByName('navbar')) || standalone && !navbar || false),
@@ -174,7 +174,10 @@
       auto2top: true,
       maxLevel: 3,
       // Set subMaxLevel to 0 to remove automatic display of page table of contents (TOC) in Sidebar
-      subMaxLevel: 3,
+      subMaxLevel: 2,
+      // Sidebar groups (such as a guide's sections) can be opened and closed, and start open
+      collapsibleSidebarGroups: true,
+      collapseSidebarGroups: false,
       hideSidebar: (getURLParameterByName(['standalone', 'embedded']) || standalone),
 
       skipLink: (!(getURLParameterByName(['standalone', 'embedded']) && !(getURLParameterByName('toc'))) || standalone),
@@ -188,13 +191,10 @@
         noData: 'No matches found.',
         // Headline depth, 1 - 6
         depth: 6,
-        namespace: 'docsify-open-course-starter-kit' + Date.now(),
+        namespace: 'docsify-open-publishing-starter-kit' + Date.now(),
         hideOtherSidebarContent: false, // whether or not to hide other sidebar content
         pathNamespaces: /^\/[^\/]+(?=\/)/, // a separate search index for each top-level folder (each course or guide)
-      },
- 
-      keepMyPlace: {
-        label: 'Continue where you left off',
+        insertBefore: '.sidebar-nav', // the search box goes below the site name
       },
 
       pagination: {
@@ -227,6 +227,7 @@
       // CUSTOM PLUGINS
       // -----------------------------------------------------------------
       plugins: [
+
         function (hook, vm) {
 
           // Draw Mermaid diagrams once the Mermaid script and the Font Awesome icon font have loaded, so labels with
@@ -273,31 +274,22 @@
             var htmlElement = document.createElement('div');
             htmlElement.innerHTML = html;
 
-            /* JS to change Embedly cards to light or dark theme based on system setting when using the light + dark theme (uncomment to use) */
-            /*
-            const embeds = Array.from(htmlElement.querySelectorAll('.embedly-card'))
-            if (!(embeds.length === 0)) {
-               if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)  {
-                  // dark mode
-                  // console.log("dark");
-                  embeds.forEach(embed => {
-                    embed.setAttribute('data-card-theme', 'dark');
-                  });
-                  } else {
-                  // light mode
-                  // console.log("light");
-                  embeds.forEach(embed => {
-                    embed.setAttribute('data-card-theme', 'light');
-                  });
-              }
-              window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-                // console.log(`changed to ${e.matches ? "dark" : "light"} mode`);
-                // console.log(e.matches);            
-                document.location.reload();
+            // Embedly cards follow the page: dark when the page is dark (see isDarkMode above), light otherwise
+            const embeds = Array.from(htmlElement.querySelectorAll('.embedly-card'));
+            if (embeds.length) {
+              embeds.forEach(function (embed) {
+                embed.setAttribute('data-card-theme', isDarkMode() ? 'dark' : 'light');
               });
-
+              // With Core Dark following the device (media="(prefers-color-scheme: dark)"), a card that's already drawn
+              // can't change, so the page reloads when the device switches between light and dark. Set up once, only then
+              const darkSheet = document.querySelector('link[href*="core-dark"]');
+              if (!window.embedlyFollowsDevice && darkSheet && !darkSheet.disabled && darkSheet.media && window.matchMedia) {
+                window.embedlyFollowsDevice = true;
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+                  document.location.reload();
+                });
+              }
             }
-            */
 
             next(htmlElement.innerHTML);
 
@@ -309,7 +301,15 @@
                 .replace('raw.githubusercontent.com', 'github.com')
                 .replace(/\/master/, '/blob/master')
             } else {
-              url = gitLinkRepoURL + '/blob/main/docs/' + vm.route.file
+              // The page's file in the repository, as Docsify-This's edit-link does it for GitHub and Codeberg:
+              // GitHub (or github.dev): https://github.com/owner/repo/blob/main/docs/page.md
+              // Codeberg: https://codeberg.org/owner/repo/src/branch/main/docs/page.md
+              var repoURL = gitLinkRepoURL.replace(/\/+$/, ''); // no trailing /
+              if (repoURL.includes('codeberg.org')) {
+                url = repoURL + '/src/branch/main/docs/' + vm.route.file
+              } else {
+                url = repoURL + '/blob/main/docs/' + vm.route.file
+              }
             }
             // Each line of editThisPageLinkText becomes its own paragraph, and the text in [ ] becomes the link
             // If there are no [ ], the last line becomes the link
@@ -409,8 +409,10 @@
           });
 
         }
+
       ]
     }
+
   </script>
 
   <!-- Docsify v5 release -->
@@ -426,7 +428,7 @@
   </script>
 
   <!-- Search Box Plugin -->
-  <!-- <script src="assets/js/search.min.js"></script> -->
+  <script src="assets/js/search.min.js"></script>
 
   <!-- Font Awesome Plugin -->
   <script src="assets/js/docsify-fontawesome.min.js"></script>
@@ -476,7 +478,7 @@
   <!-- Arrow Keys Plugin: ← and → go to the previous and next page (as in Grav Open Publishing Space) -->
   <script src="assets/js/docsify-arrow-keys.js"></script>
 
-  <!-- Keep My Place Plugin: a "Continue where you left off" bar on the course's home page (remove this line to turn it off) -->
+  <!-- Keep My Place Plugin: a "Continue reading" bar on the home page, or on each guide's home page (remove this line to turn it off) -->
   <script src="assets/js/docsify-keep-my-place.js"></script>
 
   <!-- Page Titles Plugin: each page's heading and the site's name in the browser tab -->
@@ -489,7 +491,7 @@
   <script src="assets/js/docsify-img-grid.js"></script>
 
   <!-- Zoom Image Plugin -->
-  <!-- <script src="https://cdn.jsdelivr.net/npm/docsify@5/dist/plugins/zoom-image.min.js"></script> -->
+  <script src="https://cdn.jsdelivr.net/npm/docsify@5/dist/plugins/zoom-image.min.js"></script>
 
   <!-- Responsive Tables Plugin -->
   <!-- <script src="assets/js/docsify-responsive-tables.js"></script> -->
